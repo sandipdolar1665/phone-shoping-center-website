@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhoneHub | Premium Smartphone Store</title>
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --secondary: #f7931e;
+            --bg: #0a0a0a;
+            --card-bg: #161616;
+            --text-muted: #a0a0a0;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: #fff;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- RESPONSIVE NAVIGATION --- */
+        nav {
+            background: var(--primary);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        nav h1 {
+            margin: 0;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -1px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        /* Hamburger Toggle (Mobile Only) */
+        .menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-btn span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* --- CONTAINER & HERO --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at top, #1e1e1e 0%, #000 100%);
+            border-radius: 40px;
+            margin-bottom: 60px;
+            border: 1px solid #333;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 900;
+            letter-spacing: -2px;
+            background: linear-gradient(to right, #ffffff, #888888);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            display: inline-block;
+        }
+
+        /* --- PRODUCT GRID --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 35px;
+            border: 1px solid #222;
+            text-align: center;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .price {
+            font-size: 26px;
+            font-weight: 800;
+            color: #fff;
+            margin: 10px 0 20px;
+        }
+
+        .btn-view {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: #fff;
+            padding: 15px 0;
+            text-decoration: none;
+            border-radius: 18px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .btn-view:hover {
+            filter: brightness(1.1);
+            transform: scale(1.02);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #0d0d0d;
+            color: #777;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+            border-top: 1px solid #222;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* --- MOBILE RESPONSIVE LOGIC --- */
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 60px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 60px);
+                background: var(--bg);
+                flex-direction: column;
+                justify-content: center;
+                gap: 30px;
+                transition: 0.4s ease-in-out;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                margin: 0;
+                font-size: 1.5rem;
+            }
+
+            header {
+                padding: 50px 15px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h1 onclick="location.href='home.html'">PhoneHub</h1>
+
+        <div class="menu-btn" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="home.html">Home</a>
+            <a href="product.html">Store</a>
+            <a href="cart.html">Cart</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>Iphone Innovation</h1>
+            <p style="color: var(--text-muted); font-size: 1.2rem;">Experience the next generation of Titanium and
+                Foldable technology.</p>
+        </header>
+
+        <div class="product-grid">
+
+            <div class="product-card">
+                <img src="assets/imgi_152_iphone_17_air_blue-1_2.png" alt="Iphone 17 Air">
+                <h3>Iphone 17 Air</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$1,000</div>
+                <a href="view.html?name=Iphone%2017%20Air&price=1000&img=assets/imgi_152_iphone_17_air_blue-1_2.png &desc=The%20ultimate%20Iphone%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_164_iphone_17_pro_max_silver_pdp_image_position_1__en-in.jpg"
+                    alt="Iphone 17 pro max">
+                <h3>Iphone 17 pro max</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$1,250</div>
+                <a href="view.html?name=Iphone%2017%20pro max&price=1250&img=assets/imgi_164_iphone_17_pro_max_silver_pdp_image_position_1__en-in.jpg &desc=The%20ultimate%20Iphone%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_171_Apple-iPhone-17-Pro.jpg" alt="Iphone 17 pro">
+                <h3>Iphone 17 pro</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$1,100</div>
+                <a href="view.html?name=Iphone%2017%20pro&price=1100&img=assets/imgi_171_Apple-iPhone-17-Pro.jpg &desc=The%20ultimate%20Iphone%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_176_IMG-18071417_m_jpeg_1.jpg" alt="Iphone 17">
+                <h3>Iphone 17</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$950</div>
+                <a href="view.html?name=Iphone%2017%20&price=950&img=assets/imgi_176_IMG-18071417_m_jpeg_1.jpg &desc=The%20ultimate%20Iphone%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_195_iPhone_16_Pro_Max_Black_Titanium_PDP_Image_Position_1__en-IN_c732f20f-d63b-4261-b184-5ad3d2f874b5.jpg"
+                    alt="Iphone 16 plus">
+                <h3>Iphone 16 pro max</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$1,200</div>
+                <a href="view.html?name=Iphone%2016%20pro max&price=1200&img=assets/imgi_195_iPhone_16_Pro_Max_Black_Titanium_PDP_Image_Position_1__en-IN_c732f20f-d63b-4261-b184-5ad3d2f874b5.jpg &desc=The%20ultimate%20Iphone%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_176_iPhone_16_Pro_Black_Titanium_PDP_Image_Position_1__en-IN_45f06eca-335d-4b5c-9905-e84d42e4e398.jpg"
+                    alt="Iphone 16 pro">
+                <h3>Iphone 16 pro</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$1,000</div>
+                <a href="view.html?name=Iphone%2016%20pro&price=1000&img=assets/imgi_176_iPhone_16_Pro_Black_Titanium_PDP_Image_Position_1__en-IN_45f06eca-335d-4b5c-9905-e84d42e4e398.jpg &desc=The%20ultimate%20Iphone%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_149_iPhone_16_Plus_Ultramarine_PDP_Image_Position_1__en-IN_2bbd3f38-52cd-4666-b40e-ad1fb8ad9c3f.jpg"
+                    alt="Iphone 16">
+                <h3>Iphone 16</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$800</div>
+                <a href="view.html?name=Iphone%2016%20&price=800&img=assets/imgi_149_iPhone_16_Plus_Ultramarine_PDP_Image_Position_1__en-IN_2bbd3f38-52cd-4666-b40e-ad1fb8ad9c3f.jpg &desc=The%20ultimate%20Iphone%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_162_iPhone_15_Plus_Pink_PDP_Image_Position-1__en-IN_c5d2e5f0-f542-41d5-95cd-665ae31771e8.jpg"
+                    alt="Iphone 15 plus">
+                <h3>Iphone 15 plus</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$900</div>
+                <a href="view.html?name=Iphone%2015%20plus&price=900&img=assets/imgi_162_iPhone_15_Plus_Pink_PDP_Image_Position-1__en-IN_c5d2e5f0-f542-41d5-95cd-665ae31771e8.jpg &desc=The%20ultimate%20Iphone%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_225_iPhone_15_Pro_Black_Titanium.jpg" alt="Iphone 15 pro max">
+                <h3>Iphone 15 pro max</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$1,200</div>
+                <a href="view.html?name=Iphone%2015%20pro max&price=1200&img=assets/imgi_225_iPhone_15_Pro_Black_Titanium.jpg &desc=The%20ultimate%20Iphone%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_181_iPhone_15_Pro_Natural_Titanium_PDP_Image_Position-1__en-IN.jpg"
+                    alt="Iphone 15 pro">
+                <h3>Iphone 15 pro</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$1,000</div>
+                <a href="view.html?name=Iphone%2015%20pro&price=1000&img=assets/imgi_181_iPhone_15_Pro_Natural_Titanium_PDP_Image_Position-1__en-IN.jpg &desc=The%20ultimate%20Iphone%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_161_Apple-iPhone-15-128-GB-Blue-1-485x485.webp" alt="Iphone 15">
+                <h3>Iphone 15</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$800</div>
+                <a href="view.html?name=Iphone%2015%20&price=800&img=assets/imgi_161_Apple-iPhone-15-128-GB-Blue-1-485x485.webp &desc=The%20ultimate%20Iphone%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_187_iPhone_14_Plus_ProductRED_PDP_Image_Position-1A__WWEN_85d2c612-ad70-4354-817c-dc93fd21b34b.jpg"
+                    alt="Iphone 14 plus">
+                <h3>Iphone 14 plus</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$1,000</div>
+                <a href="view.html?name=Iphone%2014%20plus&price=1000&img=assets/imgi_187_iPhone_14_Plus_ProductRED_PDP_Image_Position-1A__WWEN_85d2c612-ad70-4354-817c-dc93fd21b34b.jpg &desc=The%20ultimate%20Iphone%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_182_high-quality-detailed-device-mockup-mock-up-iphone-14-15-pro-max-gold-color-different-colors-background-vector-illustration_797816-208.jpg"
+                    alt="Iphone 14 pro max">
+                <h3>Iphone 14 pro max</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$1,100</div>
+                <a href="view.html?name=Iphone%2014%20pro max&price=1100&img=assets/imgi_182_high-quality-detailed-device-mockup-mock-up-iphone-14-15-pro-max-gold-color-different-colors-background-vector-illustration_797816-208.jpg&desc=The%20ultimate%20Iphone%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_177_Apple-iPhone-14-Pro-500x500.png" alt="Iphone 14 pro">
+                <h3>Iphone 14 pro</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$1,000</div>
+                <a href="view.html?name=iphone%20 14 %20pro&price=1000&img=assets/imgi_177_Apple-iPhone-14-Pro-500x500.png&desc=The%20ultimate%20iphone%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_181_a859b1f40909404eb3afa9d98713149b_38618c65-4167-4f93-9eba-52943bc4a9ec.jpg"
+                    alt="Iphone 14">
+                <h3>Iphone 14</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$800</div>
+                <a href="view.html?name=iphone%20 14%20&price=800&img=assets/imgi_181_a859b1f40909404eb3afa9d98713149b_38618c65-4167-4f93-9eba-52943bc4a9ec.jpg&desc=The%20ultimate%20iphone%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+
+        </div>
+
+        <footer>
+            <p>© 2026 PhoneHub. <a href="contact.html">Contact Us</a></p>
+        </footer>
+
+
+        <script>
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                // Basic animation for hamburger icon
+                const spans = menuToggle.getElementsByTagName('span');
+                spans[0].style.transform = navLinks.classList.contains('active') ? 'rotate(45deg) translate(5px, 6px)' : '';
+                spans[1].style.opacity = navLinks.classList.contains('active') ? '0' : '1';
+                spans[2].style.transform = navLinks.classList.contains('active') ? 'rotate(-45deg) translate(5px, -6px)' : '';
+            });
+        </script>
+
+</body>
+
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login & Registration | PhoneHub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+
+    <style>
+        /* (Styles remain the same as your original provided code) */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Segoe UI, Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: black;
+            background-size: 300% 300%;
+            animation: bg 8s ease infinite;
+        }
+
+        @keyframes bg {
+            0% {
+                background-position: 0% 50%
+            }
+
+            50% {
+                background-position: 100% 50%
+            }
+
+            100% {
+                background-position: 0% 50%
+            }
+        }
+
+        .login-container {
+            width: 350px;
+            padding: 25px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, .18);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, .35);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, .25);
+            color: #fff;
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(.9);
+                opacity: 0
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1
+            }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            font-size: 13px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, .4);
+            background: rgba(255, 255, 255, .15);
+            color: #fff;
+            outline: none;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #444;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+            transition: .3s;
+            margin-top: 10px;
+        }
+
+        .links,
+        .register-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .links a,
+        .register-link a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .error {
+            color: #ffb3b3;
+            font-size: 11px;
+            margin-top: 4px;
+            display: block;
+            text-align: center;
+        }
+
+        .success {
+            color: #b6ffb6;
+            text-align: center;
+            font-size: 13px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .form-box {
+            display: none;
+        }
+
+        .form-box.active {
+            display: block;
+            animation: fade 0.4s ease;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(10px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .gender {
+            display: flex;
+            gap: 12px;
+            font-size: 13px;
+        }
+
+        .gender input {
+            width: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div id="loginBox" class="form-box active">
+            <h2>Login</h2>
+            <form id="loginForm" novalidate>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="text" name="login_email" id="login_email" placeholder="Enter email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="login_password" id="login_password" placeholder="Enter password">
+                </div>
+                <div id="loginSuccess" class="success"></div>
+                <button type="submit">Login</button>
+                <div class="links"><a id="showForgot">Forgot password?</a></div>
+                <div class="register-link">Don't have an account? <a id="showRegister">Register here</a></div>
+                <span id="loginError" class="error"></span>
+            </form>
+        </div>
+
+        <div id="registerBox" class="form-box">
+            <h2>Create Account</h2>
+            <form id="registerForm" novalidate>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="fullname" placeholder="Enter name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="text" name="email" id="regEmail" placeholder="Enter email">
+                </div>
+                <div class="form-group">
+                    <label>Mobile</label>
+                    <input type="text" name="mobile" id="regMobile" placeholder="10 digit number" maxlength="10">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" id="regPassword" placeholder="Password">
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" name="cpassword" placeholder="Confirm password">
+                </div>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <div class="gender">
+                        <label><input type="radio" name="gender" value="Male"> Male</label>
+                        <label><input type="radio" name="gender" value="Female"> Female</label>
+                    </div>
+                </div>
+                <button type="submit">Register</button>
+                <div class="register-link">Already have an account? <a id="backToLogin">Login here</a></div>
+                <div id="regSuccess" class="success"></div>
+            </form>
+        </div>
+
+        <div id="forgotBox" class="form-box">
+            <h2>Forgot Password</h2>
+            <form id="forgotForm" novalidate>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="text" name="forgotEmail" placeholder="Enter your email">
+                </div>
+                <button type="submit">Send Reset Link</button>
+                <div class="register-link"><a id="backToLoginFromForgot">Back to Login</a></div>
+                <div id="forgotMsg" class="success"></div>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        $(function () {
+            /* ------------------ REGISTRATION LOGIC ------------------ */
+            $("#registerForm").validate({
+                rules: {
+                    fullname: { required: true, minlength: 3 },
+                    email: { required: true, email: true },
+                    mobile: { required: true, digits: true, minlength: 10, maxlength: 10 },
+                    password: { required: true, minlength: 6 },
+                    cpassword: { required: true, equalTo: "#regPassword" },
+                    gender: { required: true }
+                },
+                errorElement: "span",
+                submitHandler: function (form) {
+                    // Capture ALL fields including mobile and gender
+                    const userData = {
+                        fullname: $("input[name='fullname']").val(),
+                        email: $("#regEmail").val(),
+                        mobile: $("#regMobile").val(),
+                        gender: $("input[name='gender']:checked").val(),
+                        password: $("#regPassword").val()
+                    };
+
+                    // Save with a unique key based on email
+                    localStorage.setItem("user_" + userData.email, JSON.stringify(userData));
+
+                    $("#regSuccess").text("Registration Successful! Please Login.");
+
+                    setTimeout(() => {
+                        toggleBox("#registerBox", "#loginBox");
+                        form.reset();
+                        $("#regSuccess").text("");
+                    }, 1500);
+                }
+            });
+
+            /* ------------------ LOGIN LOGIC ------------------ */
+            $("#loginForm").validate({
+                rules: {
+                    login_email: { required: true, email: true },
+                    login_password: { required: true }
+                },
+                errorElement: "span",
+                submitHandler: function () {
+                    $("#loginError").text("");
+                    const email = $("#login_email").val();
+                    const password = $("#login_password").val();
+
+                    // Check for registered user
+                    const storedUser = localStorage.getItem("user_" + email);
+
+                    if (storedUser) {
+                        const user = JSON.parse(storedUser);
+                        if (user.password === password) {
+                            $("#loginSuccess").text("Login Successful! Redirecting...");
+                            setTimeout(() => {
+                                window.location.href = "home.html";
+                            }, 1000);
+                        } else {
+                            $("#loginError").text("Incorrect password!");
+                        }
+                    } else {
+                        // Hardcoded Admin Access
+                        if (email === "sandip@test.com" && password === "sandip1665") {
+                            window.location.href = "home.html";
+                        } else {
+                            $("#loginError").text("User not found. Please register.");
+                        }
+                    }
+                }
+            });
+
+            /* ------------------ UI HELPERS ------------------ */
+            $("#showRegister").click(() => toggleBox("#loginBox", "#registerBox"));
+            $("#backToLogin").click(() => toggleBox("#registerBox", "#loginBox"));
+            $("#showForgot").click(() => toggleBox("#loginBox", "#forgotBox"));
+            $("#backToLoginFromForgot").click(() => toggleBox("#forgotBox", "#loginBox"));
+
+            function toggleBox(hide, show) {
+                $(hide).removeClass("active");
+                setTimeout(() => { $(show).addClass("active"); }, 100);
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products - PhoneHub</title>
+    <style>
+        /* CONSISTENT CORE STYLES */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #121212;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+            color: #fff;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(255, 107, 53, 0.5);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #fff;
+            border-radius: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* PRODUCTS PAGE LAYOUT */
+        .page-title {
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            padding-bottom: 60px;
+        }
+
+        .product-card {
+            background: #1e1e1e;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff6b35;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            transition: transform 0.4s;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .product-card h3 {
+            margin: 10px 0;
+            font-size: 1.2rem;
+        }
+
+        .product-card .price {
+            color: #f7931e;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .btn-sm {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: #fff;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .btn-sm:hover {
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+        }
+
+        footer {
+            background: #1e1e1e;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* RESPONSIVE QUERIES */
+        @media (max-width: 992px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav {
+                display: none;
+                /* Toggle this with JS */
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #ff6b35;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+                text-align: center;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+                padding: 0 10px;
+            }
+
+            .page-title h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <h1>PhoneHub</h1>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <nav id="nav-menu">
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="product.html">product</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                    <li><a href="About us.html">About us</a></li>
+                    <li><a href="Profile.html">Profile</a></li>
+                    <li><a href="Cart.html">Add to cart</a></li>
+                    <li><a href="History.html">History</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="page-title">
+            <h2>All Smartphones</h2>
+            <p>Browse our premium collection of latest devices</p>
+        </div>
+
+        <main class="product-grid">
+
+<!-- 1 -->
+<div class="product-card">
+<img src="assets/imgi_286_iPhone_15_Blue_PDP_Image_Position-1__en-IN.jpg" alt="iPhone 15 Pro">
+<h3>iPhone 15 Pro</h3>
+<div class="price">$1199</div>
+<a href="view.html?name=iPhone%2015%20Pro&price=1199&img=assets/imgi_286_iPhone_15_Blue_PDP_Image_Position-1__en-IN.jpg&desc=Experience%20the%20Titanium%20design%20and%20A17%20Pro%20chip." class="btn-sm">View Details</a>
+</div>
+
+<!-- 2 -->
+<div class="product-card">
+<img src="assets/imgi_130_67cacac4cc5c5470792b1517-samsung-galaxy-s24-ultra-256gb-us.jpg" alt="Samsung S24 Ultra">
+<h3>Samsung S24 Ultra</h3>
+<div class="price">$1299</div>
+<a href="view.html?name=Samsung%20S24%20Ultra&price=1299&img=assets/imgi_130_67cacac4cc5c5470792b1517-samsung-galaxy-s24-ultra-256gb-us.jpg&desc=The%20ultimate%20AI%20phone%20with%20200MP%20camera." class="btn-sm">View Details</a>
+</div>
+
+<!-- 3 -->
+<div class="product-card">
+<img src="assets/imgi_239_google-pixel-8-pro-obsidian-1_1_1_1_1_1_1_1.jpg" alt="Pixel 8 Pro">
+<h3>Pixel 8 Pro</h3>
+<div class="price">$999</div>
+<a href="view.html?name=Pixel%208%20Pro&price=999&img=assets/imgi_239_google-pixel-8-pro-obsidian-1_1_1_1_1_1_1_1.jpg&desc=Google%20AI%20camera%20smartphone." class="btn-sm">View Details</a>
+</div>
+
+<!-- 4 -->
+<div class="product-card">
+<img src="assets/imgi_158_Samsung-Galaxy-Z-Fold-5-phantom-black.jpg" alt="Samsung Z Fold 5">
+<h3>Samsung Z Fold 5</h3>
+<div class="price">$1799</div>
+<a href="view.html?name=Samsung%20Z%20Fold%205&price=1799&img=assets/imgi_158_Samsung-Galaxy-Z-Fold-5-phantom-black.jpg&desc=Premium%20foldable%20phone." class="btn-sm">View Details</a>
+</div>
+
+<!-- 5 -->
+<div class="product-card">
+<img src="assets/imgi_223_google-pixel-7a-silver-128-gb-smart-phone-500x500.jpg" alt="Pixel 7a">
+<h3>Google Pixel 7a</h3>
+<div class="price">$499</div>
+<a href="view.html?name=Google%20Pixel%207a&price=499&img=assets/imgi_223_google-pixel-7a-silver-128-gb-smart-phone-500x500.jpg&desc=Compact%20camera%20phone." class="btn-sm">View Details</a>
+</div>
+
+<!-- 6 -->
+<div class="product-card">
+<img src="assets/imgi_187_iPhone_14_Plus_ProductRED_PDP_Image_Position-1A__WWEN_85d2c612-ad70-4354-817c-dc93fd21b34b.jpg" alt="iPhone 14">
+<h3>iPhone 14</h3>
+<div class="price">$899</div>
+<a href="view.html?name=iPhone%2014&price=899&img=assets/imgi_187_iPhone_14_Plus_ProductRED_PDP_Image_Position-1A__WWEN_85d2c612-ad70-4354-817c-dc93fd21b34b.jpg&desc=Powerful%20A15%20Bionic%20chip." class="btn-sm">View Details</a>
+</div>
+
+<!-- 7 -->
+<div class="product-card">
+<img src="assets/imgi_177_Apple-iPhone-14-Pro-500x500.png" alt="iPhone 14 Pro">
+<h3>iPhone 14 Pro</h3>
+<div class="price">$1099</div>
+<a href="view.html?name=iPhone%2014%20Pro&price=1099&img=assets/imgi_177_Apple-iPhone-14-Pro-500x500.png&desc=Dynamic%20Island%20display." class="btn-sm">View Details</a>
+</div>
+
+<!-- 8 -->
+<div class="product-card">
+<img src="assets/iphone 13.png" alt="iPhone 13">
+<h3>iPhone 13</h3>
+<div class="price">$699</div>
+<a href="view.html?name=iPhone%2013&price=699&img=assets/iphone 13.png&desc=Reliable%20performance." class="btn-sm">View Details</a>
+</div>
+
+<!-- 9 -->
+<div class="product-card">
+<img src="assets/Samsung S23 Ultra.jpg" alt="Samsung S23 Ultra">
+<h3>Samsung S23 Ultra</h3>
+<div class="price">$1199</div>
+<a href="view.html?name=Samsung%20S23%20Ultra&price=1199&img=assets/Samsung S23 Ultra.jpg&desc=200MP%20flagship." class="btn-sm">View Details</a>
+</div>
+
+<!-- 10 -->
+<div class="product-card">
+<img src="assets/samsung-galaxy-s23-.jpg" alt="Samsung S23">
+<h3>Samsung S23</h3>
+<div class="price">$799</div>
+<a href="view.html?name=Samsung%20S23&price=799&img=assets/samsung-galaxy-s23-.jpg&desc=Premium%20Android%20phone." class="btn-sm">View Details</a>
+</div>
+
+<!-- 11 -->
+<div class="product-card">
+<img src="assets/OnePlus 11.jpg" alt="OnePlus 11">
+<h3>OnePlus 11</h3>
+<div class="price">$699</div>
+<a href="view.html?name=OnePlus%2011&price=699&img=assets/OnePlus 11.jpg&desc=Fast%20charging%20flagship." class="btn-sm">View Details</a>
+</div>
+
+<!-- 12 -->
+<div class="product-card">
+<img src="assets/onepluse 12.jpg" alt="OnePlus 12">
+<h3>OnePlus 12</h3>
+<div class="price">$799</div>
+<a href="view.html?name=OnePlus%2012&price=799&img=assets/onepluse 12.jpg&desc=Snapdragon%208%20Gen%203." class="btn-sm">View Details</a>
+</div>
+
+<!-- 13 -->
+<div class="product-card">
+<img src="assets/_Redmi-Note-13.png" alt="Xiaomi 13">
+<h3>Xiaomi  Note 13 </h3>
+<div class="price">$699</div>
+<a href="view.html?name=Xiaomi%2013&price=699&img=assets/_Redmi-Note-13.png&desc=Leica%20camera%20system." class="btn-sm">View Details</a>
+</div>
+
+<!-- 14 -->
+<div class="product-card">
+<img src="assets/redmi_note_13_pro_.jpg" alt="Xiaomi 13 Pro">
+<h3>Xiaomi 13 Pro</h3>
+<div class="price">$999</div>
+<a href="view.html?name=Xiaomi%2013%20Pro&price=999&img=assets/redmi_note_13_pro_.jpg&desc=Professional%20photography." class="btn-sm">View Details</a>
+</div>
+
+<!-- 15 -->
+<div class="product-card">
+<img src="assets/Nothing Phone 2.jpg" alt="Nothing Phone 2">
+<h3>Nothing Phone 2</h3>
+<div class="price">$599</div>
+<a href="view.html?name=Nothing%20Phone%202&price=599&img=assets/Nothing Phone 2.jpg&desc=Unique%20glyph%20design." class="btn-sm">View Details</a>
+</div>
+
+<!-- 16 -->
+<div class="product-card">
+<img src="assets/imgi_223_google-pixel-7a-silver-128-gb-smart-phone-500x500.jpg" alt="Pixel 7">
+<h3>Google Pixel 7</h3>
+<div class="price">$599</div>
+<a href="view.html?name=Pixel%207&price=599&img=assets/imgi_223_google-pixel-7a-silver-128-gb-smart-phone-500x500.jpg&desc=Google%20Tensor%20chip." class="btn-sm">View Details</a>
+</div>
+
+<!-- 17 -->
+<div class="product-card">
+<img src="assets/imgi_162_google-pixel-7-pro-256gb-white.png" alt="Pixel 6">
+<h3>Google Pixel 6</h3>
+<div class="price">$499</div>
+<a href="view.html?name=Pixel%206&price=499&img=assets/imgi_162_google-pixel-7-pro-256gb-white.png&desc=Clean%20Android%20experience." class="btn-sm">View Details</a>
+</div>
+
+<!-- 18 -->
+<div class="product-card">
+<img src="assets/Asus ROG Phone 7.jpg" alt="Asus ROG Phone 7">
+<h3>Asus ROG Phone 7</h3>
+<div class="price">$999</div>
+<a href="view.html?name=ROG%20Phone%207&price=999&img=assets/Asus ROG Phone 7.jpg&desc=Gaming%20powerhouse." class="btn-sm">View Details</a>
+</div>
+
+<!-- 19 -->
+<div class="product-card">
+<img src="assets/Sony Xperia 1 V.jpg" alt="Sony Xperia 1 V">
+<h3>Sony Xperia 1 V</h3>
+<div class="price">$1399</div>
+<a href="view.html?name=Sony%20Xperia%201%20V&price=1399&img=assets/Sony Xperia 1 V.jpg&desc=Professional%20camera%20phone." class="btn-sm">View Details</a>
+</div>
+
+<!-- 20 -->
+<div class="product-card">
+<img src="assets/opppo Find X6.jpg" alt="Oppo Find X6">
+<h3>Oppo Find X6</h3>
+<div class="price">$899</div>
+<a href="view.html?name=Oppo%20Find%20X6&price=899&img=assets/opppo Find X6.jpg&desc=Advanced%20camera%20system." class="btn-sm">View Details</a>
+</div>
+
+<!-- 21-40 (repeat popular models for catalog size) -->
+
+<!-- 21 -->
+<div class="product-card">
+<img src="assets/imgi_286_iPhone_15_Blue_PDP_Image_Position-1__en-IN.jpg" alt="iPhone 15">
+<h3>iPhone 15</h3>
+<div class="price">$999</div>
+<a href="view.html?name=iPhone%2015&price=999&img=assets/imgi_286_iPhone_15_Blue_PDP_Image_Position-1__en-IN.jpg&desc=Latest%20Apple%20design." class="btn-sm">View Details</a>
+</div>
+
+<!-- 22 -->
+<div class="product-card">
+<img src="assets/Samsung S24.png" alt="Samsung S24">
+<h3>Samsung S24</h3>
+<div class="price">$899</div>
+<a href="view.html?name=Samsung%20S24&price=899&img=assets/Samsung S24.png&desc=Next%20gen%20AI%20features." class="btn-sm">View Details</a>
+</div>
+
+<!-- 23 -->
+<div class="product-card">
+<img src="assets/Motorola Edge 40.jpg" alt="Motorola Edge 40">
+<h3>Motorola Edge 40</h3>
+<div class="price">$699</div>
+<a href="view.html?name=Motorola%20Edge%2040&price=699&img=assets/Motorola Edge 40.jpg&desc=Stylish%20Android%20flagship." class="btn-sm">View Details</a>
+</div>
+
+<!-- 24 -->
+<div class="product-card">
+<img src="assets/Realme GT 5.png" alt="Realme GT 5">
+<h3>Realme GT 5</h3>
+<div class="price">$549</div>
+<a href="view.html?name=Realme%20GT%205&price=549&img=assets/Realme GT 5.png&desc=High%20performance%20phone." class="btn-sm">View Details</a>
+</div>
+
+<!-- 25 -->
+<div class="product-card">
+<img src="assets/Vivo X90.jpg" alt="Vivo X90">
+<h3>Vivo X90</h3>
+<div class="price">$799</div>
+<a href="view.html?name=Vivo%20X90&price=799&img=assets/Vivo X90.jpg&desc=ZEISS%20camera%20system." class="btn-sm">View Details</a>
+</div>
+
+<!-- 26 -->
+<div class="product-card">
+<img src="assets/samsung a 56.jpg" alt="Samsung A56">
+<h3>Samsung Galaxy A56</h3>
+<div class="price">$449</div>
+<a href="view.html?name=Galaxy%20A56&price=449&img=assets/samsung a 56.jpg&desc=Midrange%20Samsung%20phone." class="btn-sm">View Details</a>
+</div>
+
+<!-- 27 -->
+<div class="product-card">
+<img src="assets/Poco F5.jpg" alt="Poco F5">
+<h3>Poco F5</h3>
+<div class="price">$399</div>
+<a href="view.html?name=Poco%20F5&price=399&img=assets/Poco F5.jpg&desc=Budget%20performance%20beast." class="btn-sm">View Details</a>
+</div>
+
+<!-- 28 -->
+<div class="product-card">
+<img src="assets/_Redmi-Note-13.png" alt="Redmi Note 13">
+<h3>Redmi Note 13</h3>
+<div class="price">$299</div>
+<a href="view.html?name=Redmi%20Note%2013&price=299&img=assets/_Redmi-Note-13.png&desc=Affordable%20smartphone." class="btn-sm">View Details</a>
+</div>
+
+<!-- 29 -->
+<div class="product-card">
+<img src="assets/Honor Magic 5.jpg" alt="Honor Magic 5">
+<h3>Honor Magic 5</h3>
+<div class="price">$899</div>
+<a href="view.html?name=Honor%20Magic%205&price=899&img=assets/Honor Magic 5.jpg&desc=Premium%20Android." class="btn-sm">View Details</a>
+</div>
+
+<!-- 30 -->
+<div class="product-card">
+<img src="assets/Huawei P60.jpg" alt="Huawei P60">
+<h3>Huawei P60</h3>
+<div class="price">$999</div>
+<a href="view.html?name=Huawei%20P60&price=999&img=assets/Huawei P60.jpg&desc=Professional%20camera." class="btn-sm">View Details</a>
+</div>
+
+<!-- 32 -->
+<div class="product-card">
+<img src="assets/Samsung Galaxy A34.jpg" alt="Samsung A34">
+<h3>Samsung Galaxy A34</h3>
+<div class="price">$379</div>
+<a href="view.html?name=Galaxy%20A34&price=379&img=assets/Samsung Galaxy A34.jpg&desc=Great%20battery." class="btn-sm">View Details</a>
+</div>
+
+<!-- 33 -->
+<div class="product-card">
+<img src="assets/Oneplus Nord 3.webp" alt="Nord 3">
+<h3>OnePlus Nord 3</h3>
+<div class="price">$499</div>
+<a href="view.html?name=Oneplus Nord%203&price=499&img=assets/Oneplus Nord 3.webp&desc=Fast%20and%20smooth." class="btn-sm">View Details</a>
+</div>
+
+<!-- 34 -->
+<div class="product-card">
+<img src="assets/Xiaomi 12.jpg" alt="Xiaomi 12">
+<h3>Xiaomi 12</h3>
+<div class="price">$599</div>
+<a href="view.html?name=Xiaomi%2012&price=599&img=assets/Xiaomi 12.jpg&desc=Compact%20flagship." class="btn-sm">View Details</a>
+</div>
+
+<!-- 35 -->
+<div class="product-card">
+<img src="assets/readmi 12 pro.jpg" alt="Xiaomi 12 Pro">
+<h3>Xiaomi 12 Pro</h3>
+<div class="price">$899</div>
+<a href="view.html?name=Xiaomi%2012%20Pro&price=899&img=assets/readmi 12 pro.jpg&desc=Premium%20performance." class="btn-sm">View Details</a>
+</div>
+
+<!-- 36 -->
+<div class="product-card">
+<img src="assets/imgi_157_Google-pixel-10-Pro-XL.png" alt="Pixel Fold">
+<h3>Google Pixel Fold</h3>
+<div class="price">$1799</div>
+<a href="view.html?name=Pixel%20Fold&price=1799&img=assets/imgi_157_Google-pixel-10-Pro-XL.png  &desc=Google%20foldable%20phone." class="btn-sm">View Details</a>
+</div>
+
+<!-- 37 -->
+<div class="product-card">
+<img src="assets/imgi_156_Samsung-Galaxy-Z-Fold-8.jpg" alt="Galaxy Fold 5">
+<h3>Samsung Z Fold 5</h3>
+<div class="price">$999</div>
+<a href="view.html?name=Z%20Fold%205&price=999&img=assets/imgi_156_Samsung-Galaxy-Z-Fold-8.jpg&desc=Stylish%20foldable." class="btn-sm">View Details</a>
+</div>
+
+<!-- 38 -->
+<div class="product-card">
+<img src="assets/Oppo Reno 10.jpg" alt="Oppo Reno 10">
+<h3>Oppo Reno 10</h3>
+<div class="price">$549</div>
+<a href="view.html?name=Oppo%20Reno%2010&price=549&img=assets/Oppo Reno 10.jpg&desc=Great%20portrait%20camera." class="btn-sm">View Details</a>
+</div>
+
+<!-- 39 -->
+<div class="product-card">
+<img src="assets/Vivo V29.png" alt="Vivo V29">
+<h3>Vivo V29</h3>
+<div class="price">$499</div>
+<a href="view.html?name=Vivo%20V29&price=499&img=assets/Vivo V29.png&desc=Excellent%20selfie%20camera." class="btn-sm">View Details</a>
+</div>
+
+<!-- 40 -->
+<div class="product-card">
+<img src="assets/Realme 11 Pro.jpg" alt="Realme 11 Pro">
+<h3>Realme 11 Pro</h3>
+<div class="price">$449</div>
+<a href="view.html?name=Realme%2011%20Pro&price=449&img=assets/Realme 11 Pro.jpg&desc=Stylish%20design%20and%20performance." class="btn-sm">View Details</a>
+</div>
+
+<!-- 41 -->
+<div class="product-card">
+<img src="assets/Realme GT 6.jpg" alt="Realme GT 6">
+<h3>Realme GT 6</h3>
+<div class="price">$699</div>
+<a href="view.html?name=Realme%20GT%206&price=699&img=assets/Realme GT 6.jpg&desc=Powerful%20Snapdragon%20performance." class="btn-sm">View Details</a>
+</div>
+
+<!-- 42 -->
+<div class="product-card">
+<img src="assets/OnePlus 11.jpg" alt="OnePlus 12">
+<h3>OnePlus 12</h3>
+<div class="price">$999</div>
+<a href="view.html?name=OnePlus%2012&price=999&img=assets/OnePlus 11.jpg&desc=Flagship%20Snapdragon%20processor." class="btn-sm">View Details</a>
+</div>
+
+<!-- 43 -->
+<div class="product-card">
+<img src="assets/Motorola Edge 40.jpg" alt="Motorola Edge 40">
+<h3>Motorola Edge 40</h3>
+<div class="price">$600</div>
+<a href="view.html?name=Motorola%20Edge%2040&price=600&img=assets/Motorola Edge 40.jpg&desc=Premium%20design%20with%20great%20camera." class="btn-sm">View Details</a>
+</div>
+
+<!-- 44 -->
+<div class="product-card">
+<img src="assets/Honor Magic 5.jpg" alt="Honor Magic 6 Pro">
+<h3>Honor Magic 6 Pro</h3>
+<div class="price">$1299</div>
+<a href="view.html?name=Honor%20Magic%206%20Pro&price=1299&img=assets/Honor Magic 5.jpg&desc=Advanced%20AI%20camera%20system." class="btn-sm">View Details</a>
+</div>
+
+<!-- 45 -->
+<div class="product-card">
+<img src="assets/Huawei P60.jpg" alt="Huawei P60 Pro">
+<h3>Huawei P60 Pro</h3>
+<div class="price">$999</div>
+<a href="view.html?name=Huawei%20P60%20Pro&price=999&img=assets/Huawei P60.jpg&desc=Professional%20photography%20camera." class="btn-sm">View Details</a>
+</div>
+
+<!-- 46 -->
+<div class="product-card">
+<img src="assets/Sony Xperia 1 V.jpg" alt="Sony Xperia 1 V">
+<h3>Sony Xperia 1 V</h3>
+<div class="price">$1099</div>
+<a href="view.html?name=Sony%20Xperia%201%20V&price=1099&img=assets/Sony Xperia 1 V.jpg&desc=Professional%20creator%20smartphone." class="btn-sm">View Details</a>
+</div>
+
+<!-- 47 -->
+<div class="product-card">
+<img src="assets/Nothing_2.jpg" alt="Nothing Phone 1">
+<h3>Nothing Phone 1</h3>
+<div class="price">$499</div>
+<a href="view.html?name=Nothing%20Phone%201&price=499&img=assets/Nothing_2.jpg&desc=Unique%20transparent%20design." class="btn-sm">View Details</a>
+</div>
+
+<!-- 48 -->
+<div class="product-card">
+<img src="assets/Oppo Find N3.webp" alt="Oppo Find N3">
+<h3>Oppo Find N3</h3>
+<div class="price">$1499</div>
+<a href="view.html?name=Oppo%20Find%20N3&price=1499&img=assets/Oppo Find N3.webp&desc=Premium%20foldable%20smartphone." class="btn-sm">View Details</a>
+</div>
+
+<!-- 49 -->
+<div class="product-card">
+<img src="assets/Vivo X100 Pro.jpg" alt="Vivo X100 Pro">
+<h3>Vivo X100 Pro</h3>
+<div class="price">$999</div>
+<a href="view.html?name=Vivo%20X100%20Pro&price=999&img=assets/Vivo X100 Pro.jpg&desc=Professional%20ZEISS%20camera%20system." class="btn-sm">View Details</a>
+</div>
+
+<!-- 50 -->
+<div class="product-card">
+<img src="assets/Xiaomi 14 Ultra.jpg" alt="Xiaomi 14 Ultra">
+<h3>Xiaomi 14 Ultra</h3>
+<div class="price">$1199</div>
+<a href="view.html?name=Xiaomi%2014%20Ultra&price=1199&img=assets/Xiaomi 14 Ultra.jpg&desc=Ultimate%20flagship%20camera%20phone." class="btn-sm">View Details</a>
+</div>
+
+</main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 PhoneHub. Stay connected. | <a href="Contact.html">Contact Us</a></p>
+    </footer>
+
+    <script>
+        // Simple script to toggle the mobile menu
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileMenu.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+    </script>
+
+</body>
+
+</html>

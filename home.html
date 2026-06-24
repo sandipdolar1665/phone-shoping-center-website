@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhoneHub - Home</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #121212;
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+            color: #fff;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(255, 107, 53, 0.5);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #fff;
+            border-radius: 2px;
+        }
+
+        #nav-check {
+            display: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: #ffd700;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/imgi_132_smartphones-on-shelf-technology-store-600nw-2457741293.jpg');
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            text-align: center;
+            padding: 120px 20px;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: #fff;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        /* Categories */
+        .categories {
+            padding: 60px 0;
+            background: #1e1e1e;
+            text-align: center;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .category-item {
+            background: #2a2a2a;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .category-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.4s;
+        }
+
+        /* Popular Phones Carousel */
+        .popular-phones {
+            padding: 60px 0;
+            background: #121212;
+            text-align: center;
+        }
+
+        .carousel {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .phone-item {
+            min-width: 100%;
+            background: #2a2a2a;
+            border-radius: 20px;
+            padding: 40px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .phone-item img {
+            width: 100%;
+            max-width: 300px;
+            height: 250px;
+            object-fit: contain;
+        }
+
+        .carousel-controls {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .carousel-controls button {
+            background: rgba(255, 107, 53, 0.8);
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            pointer-events: auto;
+        }
+
+        footer {
+            background: #1e1e1e;
+            color: #ccc;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        /* --- ENHANCED RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 1024px) {
+            nav a {
+                font-size: 0.8rem;
+            }
+
+            nav ul li {
+                margin-left: 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #f7931e;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-in-out;
+            }
+
+            nav ul {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            nav ul li {
+                margin: 15px 0;
+                text-align: center;
+            }
+
+            #nav-check:checked~nav {
+                max-height: 500px;
+                /* Expands menu when clicked */
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+                padding: 0 10%;
+            }
+
+            .phone-item {
+                padding: 20px;
+            }
+
+            .phone-item img {
+                height: 180px;
+            }
+        }
+
+        /* ===== Smooth Scrolling ===== */
+html{
+scroll-behavior:smooth;
+}
+
+/* ===== Header Hover Effect ===== */
+header h1{
+letter-spacing:1px;
+transition:0.3s;
+}
+
+header h1:hover{
+transform:scale(1.05);
+}
+
+/* ===== Button Hover Animation ===== */
+.btn:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 20px rgba(255,107,53,0.6);
+}
+
+/* ===== Category Card Hover ===== */
+.category-item:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 25px rgba(0,0,0,0.6);
+}
+
+.category-item:hover img{
+transform:scale(1.1);
+}
+
+/* ===== Category Title ===== */
+.category-item h3{
+margin-top:15px;
+font-size:1.4rem;
+color:#fff;
+}
+
+/* ===== Carousel Phone Card Hover ===== */
+.phone-item{
+transition:0.4s;
+}
+
+.phone-item:hover{
+transform:scale(1.03);
+box-shadow:0 10px 25px rgba(0,0,0,0.7);
+}
+
+/* ===== Carousel Buttons Hover ===== */
+.carousel-controls button{
+transition:0.3s;
+}
+
+.carousel-controls button:hover{
+background:#ff6b35;
+transform:scale(1.2);
+}
+
+/* ===== Footer Link ===== */
+footer a{
+color:#ff6b35;
+text-decoration:none;
+font-weight:bold;
+}
+
+footer a:hover{
+text-decoration:underline;
+}
+
+/* ===== Scrollbar Style ===== */
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-track{
+background:#1e1e1e;
+}
+
+::-webkit-scrollbar-thumb{
+background:#ff6b35;
+border-radius:10px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+background:#f7931e;
+}
+
+/* ===== Extra Mobile Improvements ===== */
+@media (max-width:768px){
+
+.hero{
+padding:80px 20px;
+}
+
+.hero h2{
+font-size:1.8rem;
+}
+
+.btn{
+padding:12px 25px;
+font-size:0.9rem;
+}
+
+.category-item img{
+height:160px;
+}
+
+.phone-item img{
+max-width:220px;
+}
+
+}
+
+/* ===== Tablet Optimization ===== */
+@media (max-width:1024px){
+
+.hero h2{
+font-size:2.3rem;
+}
+
+.category-grid{
+gap:20px;
+}
+
+}
+
+/* ===== Animation for Cards ===== */
+.category-item,
+.phone-item{
+animation:fadeInUp 1s ease;
+}
+
+@keyframes fadeInUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>PhoneHub</h1>
+
+            <input type="checkbox" id="nav-check">
+            <label for="nav-check" class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <nav>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="product.html">Product</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                    <li><a href="About us.html">About us</a></li>
+                    <li><a href="Profile.html">Profile</a></li>
+                    <li><a href="Cart.html">Add to cart</a></li>
+                    <li><a href="History.html">History</a></li>
+                    <li><a href="login.html"><i>Log in</i></a></li>
+                    <li><a href="Logout.html"><i>Log out</i></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Discover the Future of Mobile</h2>
+            <p>Top-tier smartphones with cutting-edge features. Shop the latest trends now!</p>
+            <a href="#categories" class="btn">Explore Now</a>
+        </div>
+    </section>
+
+    <section id="categories" class="categories">
+        <div class="container">
+            <h2>Shop by Brand</h2>
+            <div class="category-grid">
+                <a href="Iphone.html" class="category-item">
+                    <img src="assets/imgi_138_HD-wallpaper-neon-apple-logo-icon-iphone-symbol-thumbnail.jpg"
+                        alt="iPhone Collection">
+                    <h3>iPhone Series</h3>
+                </a>
+                <a href="Samsung.html" class="category-item">
+                    <img src="assets/imgi_408_thumb-1920-988116.png" alt="Samsung Galaxy">
+                    <h3>Samsung Galaxy</h3>
+                </a>
+                <a href="Pixel.html" class="category-item">
+                    <img src="assets/imgi_526_images.jpg" alt="Google Pixel">
+                    <h3>Google Pixel</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="popular" class="popular-phones">
+        <div class="container">
+            <h2>Popular Phones</h2>
+            <div class="carousel">
+                <div class="carousel-inner" id="carouselInner">
+                    <div class="phone-item">
+                        <img src="assets/imgi_152_iphone_17_air_blue-1_2.png" alt="iPhone 17 Air">
+                        <h3>iPhone 17 Air</h3>
+                        <p>Revolutionary camera and titanium build.</p>
+                    </div>
+                    <div class="phone-item">
+                        <img src="assets/imgi_127_71HXOEh+U1L.jpg" alt="Samsung S26 Ultra">
+                        <h3>Samsung S26 Ultra</h3>
+                        <p>AI-powered, S Pen included.</p>
+                    </div>
+                    <div class="phone-item">
+                        <img src="assets/imgi_157_Google-pixel-10-Pro-XL.png" alt="Pixel 10 Pro">
+                        <h3>Pixel 10 Pro</h3>
+                        <p>Best-in-class photography.</p>
+                    </div>
+                </div>
+                <div class="carousel-controls">
+                    <button id="prevBtn">&lt;</button>
+                    <button id="nextBtn">&gt;</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 PhoneHub. Stay connected. | <a href="Contact.html">Contact Us</a></p>
+        </div>
+    </footer>
+
+    <script>
+        const carousel = document.getElementById('carouselInner');
+        const items = document.querySelectorAll('.phone-item');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentIndex = 0;
+
+        function updateCarousel() {
+            carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+
+        function showNext() {
+            currentIndex = (currentIndex + 1) % items.length;
+            updateCarousel();
+        }
+
+        function showPrev() {
+            currentIndex = (currentIndex - 1 + items.length) % items.length;
+            updateCarousel();
+        }
+
+        nextBtn.addEventListener('click', showNext);
+        prevBtn.addEventListener('click', showPrev);
+
+        setInterval(showNext, 5000);
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav-check').checked = false;
+            });
+        });
+    </script>
+</body>
+
+</html>

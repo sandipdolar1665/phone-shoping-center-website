@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wishlist - PhoneHub</title>
+
+<style>
+/* 1. SMOOTH SCROLLING & BASE */
+html {
+    scroll-behavior: smooth;
+}
+
+:root{
+    --primary:#ff6b35;
+    --secondary:#f7931e;
+    --dark-bg:#121212;
+    --card-bg:#1e1e1e;
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+body{
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin:0;
+    background:var(--dark-bg);
+    color:white;
+    overflow-x: hidden;
+}
+
+/* 2. RESPONSIVE HEADER & NAVBAR */
+header{
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:0 20px;
+}
+
+header .container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    cursor:pointer;
+    z-index: 1100;
+}
+
+/* Desktop Nav */
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:25px;
+    padding:0;
+    margin:0;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+    font-size: 16px;
+    position: relative;
+    transition: var(--transition);
+}
+
+nav a:hover { opacity: 0.8; }
+
+/* Hamburger Menu Icon */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 1100;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background: white;
+    border-radius: 5px;
+    transition: var(--transition);
+}
+
+/* 3. PAGE CONTENT */
+.page-title{
+    text-align:center;
+    margin:40px 0 20px;
+    font-size:clamp(24px, 5vw, 36px); /* Responsive Font Size */
+    animation: fadeInDown 0.8s ease-out;
+}
+
+/* GRID LAYOUT */
+.wishlist-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap:25px;
+    padding: 20px 0 60px;
+}
+
+/* CARD ANIMATION & HOVER */
+.card{
+    background:var(--card-bg);
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+    border:1px solid #333;
+    transition: var(--transition);
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--secondary);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:contain;
+    margin-bottom:15px;
+    transition: var(--transition);
+}
+
+.price{
+    color:var(--secondary);
+    font-weight:bold;
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+/* BUTTONS */
+.btn{
+    border:none;
+    padding:12px 24px;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:bold;
+    margin:5px;
+    transition: var(--transition);
+    width: 45%; /* Responsive buttons */
+}
+
+.cart-btn{
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    color:white;
+}
+
+.remove-btn{
+    background: #ff3b5c22;
+    color: #ff3b5c;
+    border: 1px solid #ff3b5c;
+}
+
+.remove-btn:hover {
+    background: #ff3b5c;
+    color: white;
+}
+
+/* 4. RESPONSIVE QUERIES (The "Magic") */
+@media (max-width: 768px) {
+    .menu-toggle { display: flex; }
+
+    nav {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Hidden by default */
+        width: 70%;
+        height: 100vh;
+        background: rgba(18, 18, 18, 0.95);
+        backdrop-filter: blur(10px);
+        transition: var(--transition);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1050;
+    }
+
+    nav.active { right: 0; }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+
+    nav a { font-size: 20px; }
+
+    /* Hamburger Animation to 'X' */
+    .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+    .menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+}
+
+@media (max-width: 480px) {
+    .wishlist-grid { grid-template-columns: 1fr; }
+    .btn { width: 90%; }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo" onclick="location.href='home.html'">PhoneHub</div>
+        
+        <div class="menu-toggle" id="mobile-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <nav id="nav-list">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="product.html">Products</a></li>
+                <li><a href="Cart.html">Cart</a></li>
+                <li><a href="wishlist.html" style="color:var(--secondary)">Wishlist</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <h1 class="page-title">❤️ My Wishlist</h1>
+
+    <div id="wishlistGrid" class="wishlist-grid">
+        </div>
+
+    <p id="emptyMsg" class="empty" style="text-align:center; color:#666; display:none;">
+        Your wishlist is empty. 
+    </p>
+</div>
+
+<script>
+// --- NAVIGATION LOGIC ---
+const menuToggle = document.getElementById('mobile-menu');
+const navList = document.getElementById('nav-list');
+
+menuToggle.addEventListener('click', () => {
+    menuToggle.classList.toggle('active');
+    navList.classList.toggle('active');
+});
+
+// Close menu when a link is clicked
+document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        navList.classList.remove('active');
+    });
+});
+
+// --- WISHLIST LOGIC ---
+function loadWishlist(){
+    let wishlist = JSON.parse(localStorage.getItem("phonehub_wishlist")) || [];
+    const grid = document.getElementById("wishlistGrid");
+    const empty = document.getElementById("emptyMsg");
+
+    grid.innerHTML = "";
+
+    if(wishlist.length === 0){
+        empty.style.display = "block";
+        return;
+    }
+
+    empty.style.display = "none";
+
+    wishlist.forEach((item, index) => {
+        let card = document.createElement("div");
+        card.className = "card";
+        
+        card.innerHTML = `
+            <img src="${item.image}" alt="${item.name}">
+            <h3>${item.name}</h3>
+            <div class="price">$${item.price}</div>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center;">
+                <button class="btn cart-btn" onclick="addToCart(${index})">Add to Cart</button>
+                <button class="btn remove-btn" onclick="removeItem(${index})">Remove</button>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+
+    observeCards();
+}
+
+// SCROLL ANIMATION OBSERVER
+function observeCards() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.card').forEach(card => observer.observe(card));
+}
+
+function removeItem(index){
+    let wishlist = JSON.parse(localStorage.getItem("phonehub_wishlist")) || [];
+    wishlist.splice(index,1);
+    localStorage.setItem("phonehub_wishlist",JSON.stringify(wishlist));
+    loadWishlist();
+}
+
+function addToCart(index){
+    let wishlist = JSON.parse(localStorage.getItem("phonehub_wishlist")) || [];
+    let cart = JSON.parse(localStorage.getItem("phonehub_cart")) || [];
+    cart.push(wishlist[index]);
+    localStorage.setItem("phonehub_cart",JSON.stringify(cart));
+    alert("Added to Cart!");
+}
+
+// Run on startup
+loadWishlist();
+</script>
+
+</body>
+</html>

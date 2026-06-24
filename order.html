@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Order Status – PhoneHub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #121212;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+            color: #fff;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .info-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .info-row div b {
+            color: #ff6b35;
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        .total-price-highlight {
+            color: #ff6b35;
+            font-weight: 800;
+            font-size: 24px;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .steps-wrap {
+            position: relative;
+            margin: 50px 0;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+
+        .steps-wrap::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            height: 4px;
+            background: #ff6b35;
+            width: 0%;
+            transition: width 0.6s;
+            z-index: 1;
+        }
+
+        .step {
+            text-align: center;
+            width: 70px;
+            font-size: 12px;
+        }
+
+        .circle {
+            width: 40px;
+            height: 40px;
+            background: #1e1e2f;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            line-height: 36px;
+            margin: 0 auto 10px;
+            font-weight: bold;
+        }
+
+        .step.active .circle {
+            background: #ff6b35;
+            border-color: #ff6b35;
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.5);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* NEW: Secondary button style for History */
+        .btn-history {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 10px;
+        }
+
+        .btn-history:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        #confirm-message {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(34, 197, 94, 0.1);
+            border: 2px dashed #22c55e;
+            border-radius: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1 onclick="location.href='home.html'" style="cursor:pointer">PhoneHub</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <div class="info-row">
+                <div><b>Order ID</b> <span id="display-order-id">#PHB-XXXX</span></div>
+                <div><b>Date</b> <span id="display-date">--/--/----</span></div>
+                <div><b>Status</b> <span id="status-text" style="color:#22c55e">Confirmed</span></div>
+            </div>
+
+            <div
+                style="display: flex; gap: 25px; align-items: center; background: rgba(0,0,0,0.2); padding: 20px; border-radius: 15px;">
+                <img id="display-img" src=""
+                    style="width: 120px; height: 120px; object-fit: contain; background: #fff; border-radius: 10px; padding: 5px;">
+                <div>
+                    <h3 id="display-name" style="margin: 0; font-size: 20px;">Product Name</h3>
+                    <p id="display-qty" style="margin: 5px 0; color: #888;">Qty: 1</p>
+                    <b>Total Amount:</b>
+                    <span id="display-total" class="total-price-highlight">$0.00</span>
+                </div>
+            </div>
+
+            <div class="tracking-section">
+                <div class="steps-wrap">
+                    <div class="progress-bar" id="progress"></div>
+                    <div class="steps">
+                        <div class="step active" id="step1">
+                            <div class="circle">1</div>
+                            <p>Ordered</p>
+                        </div>
+                        <div class="step" id="step2">
+                            <div class="circle">2</div>
+                            <p>Packed</p>
+                        </div>
+                        <div class="step" id="step3">
+                            <div class="circle">3</div>
+                            <p>Shipped</p>
+                        </div>
+                        <div class="step" id="step4">
+                            <div class="circle">4</div>
+                            <p>Arrived</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn" id="status-btn" onclick="nextStatus()">Update Delivery Status</button>
+
+            <button class="btn btn-history" onclick="location.href='history.html'">View Order History</button>
+
+            <div id="confirm-message">
+                <h3 style="margin: 0; color: #22c55e;">✔ Delivered Successfully</h3>
+                <p style="color: #ccc; font-size: 13px;">Thank you for shopping with PhoneHub!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function () {
+            const lastOrder = JSON.parse(localStorage.getItem("last_order"));
+
+            if (lastOrder) {
+                const item = lastOrder.items[0];
+
+                document.getElementById("display-name").innerText = item.name;
+                document.getElementById("display-img").src = item.image;
+                document.getElementById("display-qty").innerText = "Quantity: " + item.qty;
+                document.getElementById("display-total").innerText = lastOrder.total;
+                document.getElementById("display-order-id").innerText = "#PHB-" + lastOrder.id;
+                document.getElementById("display-date").innerText = lastOrder.date;
+
+            } else {
+                document.querySelector(".card").innerHTML = `
+                    <div style="text-align:center; padding: 40px;">
+                        <h2>No Order Found</h2>
+                        <p style="color:#888">Please complete your checkout first.</p>
+                        <button class="btn" onclick="location.href='product.html'">Go to Shop</button>
+                    </div>`;
+            }
+        };
+
+        let currentStep = 1;
+        function nextStatus() {
+            if (currentStep < 4) {
+                currentStep++;
+                document.getElementById("step" + currentStep).classList.add("active");
+                document.getElementById("progress").style.width = ((currentStep - 1) / 3 * 100) + "%";
+
+                if (currentStep === 4) {
+                    const btn = document.getElementById("status-btn");
+                    if (btn) btn.style.display = "none";
+                    document.getElementById("confirm-message").style.display = "block";
+                    const statusTxt = document.getElementById("status-text");
+                    if (statusTxt) statusTxt.innerText = "Delivered";
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

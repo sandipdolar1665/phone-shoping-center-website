@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile | PhoneHub</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CORE STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: #0f0f0f;
+            background: black;
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* --- PHONEHUB NAVBAR --- */
+        header.navbar {
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+            color: #fff;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+        }
+
+        header.navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* --- PROFILE CARD --- */
+        .profile-card {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .profile-img-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid #ff6b35;
+            object-fit: cover;
+            background: #222;
+        }
+
+        .camera-icon {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: #ff6b35;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 3px solid #1a1a1a;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            margin: 25px 0;
+            padding: 15px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item h4 {
+            font-size: 1.2rem;
+            color: #ff6b35;
+        }
+
+        .stat-item span {
+            font-size: 0.7rem;
+            opacity: 0.6;
+            text-transform: uppercase;
+        }
+
+        .profile-details {
+            text-align: left;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .detail-label {
+            opacity: 0.6;
+            font-weight: bold;
+        }
+
+        /* Security Section */
+        .security-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: left;
+        }
+
+        .security-section h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #ff6b35;
+        }
+
+        .edit-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px;
+            border-radius: 5px;
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn-edit {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .btn-save {
+            background: #28a745;
+            color: white;
+            display: none;
+        }
+
+        .btn-cancel {
+            background: #6c757d;
+            color: white;
+            display: none;
+        }
+
+        .btn-logout {
+            background: transparent;
+            border: 1px solid #dc3545;
+            color: #dc3545;
+        }
+
+        .btn-logout:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        .success-msg {
+            background: rgba(40, 167, 69, 0.2);
+            border: 1px solid #28a745;
+            color: #71dd8a;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 850px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background: #f7931e;
+                padding: 20px;
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <h1>PhoneHub</h1>
+            <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="product.html">Products</a></li>
+                    <li><a href="Cart.html">Cart</a></li>
+                    <li><a href="History.html">Orders</a></li>
+                    <li><a href="profile.html" style="border-bottom: 2px solid white;">Profile</a></li>
+                    <li><a href="Contact.html">Support</a></li>
+                    <li><a href="login.html" class="btn-logout"
+                            style="padding: 5px 15px; border-radius: 20px;">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="profile-card">
+            <div id="successMsg" class="success-msg"></div>
+
+            <div class="profile-img-container">
+                <img src="https://via.placeholder.com/150" alt="Profile" class="profile-img" id="profileImage">
+                <div class="camera-icon" onclick="changePicture()"><i class="fas fa-camera"></i></div>
+            </div>
+
+            <h2 class="profile-name" id="displayName">Loading...</h2>
+            <p class="profile-email" id="displayEmail">user@example.com</p>
+
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <h4 id="orderCount">0</h4><span>Orders</span>
+                </div>
+                <div class="stat-item">
+                    <h4 id="wishlistCount">0</h4><span>Wishlist</span>
+                </div>
+                <div class="stat-item">
+                    <h4>4.9</h4><span>Rating</span>
+                </div>
+            </div>
+
+            <div class="profile-details" id="infoContainer">
+                <div class="detail-row"><span class="detail-label">Phone:</span><span id="displayPhone">N/A</span></div>
+                <div class="detail-row"><span class="detail-label">Location:</span><span id="displayLocation">Not
+                        Set</span></div>
+                <div class="detail-row"><span class="detail-label">Joined:</span><span>March 2026</span></div>
+            </div>
+
+            <div class="security-section" id="passwordSection" style="display:none;">
+                <h3><i class="fas fa-lock"></i> Change Password</h3>
+                <input type="password" id="newPass" class="edit-input" placeholder="New Password">
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-edit" id="editBtn" onclick="toggleEdit()"><i class="fas fa-user-edit"></i> Edit
+                    Profile</button>
+                <button class="btn btn-save" id="saveBtn" onclick="saveProfile()"><i class="fas fa-check"></i>
+                    Save</button>
+                <button class="btn btn-cancel" id="cancelBtn" onclick="cancelEdit()">Cancel</button>
+                <button class="btn btn-logout" onclick="logoutUser()">Logout</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let currentUser = localStorage.getItem("loggedInUserEmail") || "demo@phonehub.com";
+        let userKey = "user_" + currentUser;
+
+        $(document).ready(function () {
+            loadUserData();
+            updateCounts();
+        });
+
+        function loadUserData() {
+            let data = JSON.parse(localStorage.getItem(userKey)) || {
+                fullname: "Guest User",
+                email: currentUser,
+                mobile: "+91 0000000000",
+                location: "Rajkot, India",
+                profilePic: "https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+            };
+
+            $("#displayName").text(data.fullname);
+            $("#displayEmail").text(data.email);
+            $("#displayPhone").text(data.mobile);
+            $("#displayLocation").text(data.location);
+            $("#profileImage").attr("src", data.profilePic);
+        }
+
+        function updateCounts() {
+            // Orders count
+            let orders = JSON.parse(localStorage.getItem("all_orders")) || [];
+            $("#orderCount").text(orders.length);
+
+            // Wishlist count logic
+            let wishlist = JSON.parse(localStorage.getItem("wishlist_" + currentUser)) || [];
+            $("#wishlistCount").text(wishlist.length);
+        }
+
+        function toggleEdit() {
+            const name = $("#displayName").text();
+            const phone = $("#displayPhone").text();
+            const loc = $("#displayLocation").text();
+
+            $("#infoContainer").html(`
+                <input type="text" id="editName" class="edit-input" value="${name}" placeholder="Full Name">
+                <input type="text" id="editPhone" class="edit-input" value="${phone}" placeholder="Phone Number">
+                <input type="text" id="editLoc" class="edit-input" value="${loc}" placeholder="Location">
+            `);
+
+            $("#passwordSection").show();
+            $("#editBtn").hide();
+            $("#saveBtn, #cancelBtn").show();
+        }
+
+        function saveProfile() {
+            let updatedData = JSON.parse(localStorage.getItem(userKey)) || {};
+            updatedData.fullname = $("#editName").val();
+            updatedData.mobile = $("#editPhone").val();
+            updatedData.location = $("#editLoc").val();
+            updatedData.profilePic = $("#profileImage").attr("src");
+
+            // Update Password if entered
+            let newPass = $("#newPass").val();
+            if (newPass) updatedData.password = newPass;
+
+            localStorage.setItem(userKey, JSON.stringify(updatedData));
+
+            showToast("✅ Profile updated successfully!");
+            setTimeout(() => location.reload(), 1500);
+        }
+
+        function changePicture() {
+            let url = prompt("Paste Image URL here:");
+            if (url) {
+                $("#profileImage").attr("src", url);
+                let data = JSON.parse(localStorage.getItem(userKey)) || {};
+                data.profilePic = url;
+                localStorage.setItem(userKey, JSON.stringify(data));
+                showToast("📸 Photo updated!");
+            }
+        }
+
+        function showToast(msg) {
+            $("#successMsg").text(msg).fadeIn();
+            setTimeout(() => $("#successMsg").fadeOut(), 3000);
+        }
+
+        function toggleMenu() {
+            $("#navLinks").toggleClass("active");
+        }
+
+        function logoutUser() {
+            if (confirm("Do you want to logout?")) {
+                localStorage.removeItem("loggedInUserEmail");
+                window.location.href = "login.html";
+            }
+        }
+
+        function cancelEdit() { location.reload(); }
+    </script>
+</body>
+
+</html>

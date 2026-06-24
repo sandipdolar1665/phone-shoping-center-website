@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhoneHub | Premium Smartphone Store</title>
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --secondary: #f7931e;
+            --bg: #0a0a0a;
+            --card-bg: #161616;
+            --text-muted: #a0a0a0;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: #fff;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- RESPONSIVE NAVIGATION --- */
+        nav {
+            background: var(--primary);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        nav h1 {
+            margin: 0;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -1px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        /* Hamburger Toggle (Mobile Only) */
+        .menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-btn span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* --- CONTAINER & HERO --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at top, #1e1e1e 0%, #000 100%);
+            border-radius: 40px;
+            margin-bottom: 60px;
+            border: 1px solid #333;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 900;
+            letter-spacing: -2px;
+            background: linear-gradient(to right, #ffffff, #888888);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            display: inline-block;
+        }
+
+        /* --- PRODUCT GRID --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 35px;
+            border: 1px solid #222;
+            text-align: center;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .price {
+            font-size: 26px;
+            font-weight: 800;
+            color: #fff;
+            margin: 10px 0 20px;
+        }
+
+        .btn-view {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: #fff;
+            padding: 15px 0;
+            text-decoration: none;
+            border-radius: 18px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .btn-view:hover {
+            filter: brightness(1.1);
+            transform: scale(1.02);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #0d0d0d;
+            color: #777;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+            border-top: 1px solid #222;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* --- MOBILE RESPONSIVE LOGIC --- */
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 60px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 60px);
+                background: var(--bg);
+                flex-direction: column;
+                justify-content: center;
+                gap: 30px;
+                transition: 0.4s ease-in-out;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                margin: 0;
+                font-size: 1.5rem;
+            }
+
+            header {
+                padding: 50px 15px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h1 onclick="location.href='home.html'">PhoneHub</h1>
+
+        <div class="menu-btn" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="home.html">Home</a>
+            <a href="product.html">Store</a>
+            <a href="cart.html">Cart</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header >
+            <video src=""></video>
+            <h1>Pixel Innovation</h1>
+            <p style="color: var(--text-muted); font-size: 1.2rem;">Experience the next generation of Titanium and
+                AI-powered technology.</p>
+        </header>
+
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="assets/imgi_156_googlepixel10profoldgreen.jpg" alt="Pixel 10 pro Fold ">
+                <h3>Google Pixel 10 pro Fold</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$1,799</div>
+                <a href="view.html?name=pixel%2010%20Pro Fold &price=1,799&img=assets/imgi_156_googlepixel10profoldgreen.jpg&desc=The%20ultimate%20Pixel%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_157_Google-pixel-10-Pro-XL.png" alt="Pixel 10 pro">
+                <h3>Google Pixel 10 pro </h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$1,000</div>
+                <a href="view.html?name=pixel%2010%20pro&price=1000&img=assets/imgi_157_Google-pixel-10-Pro-XL.png&desc=The%20ultimate%20Pixel%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_231_Google-Pixel-9-Pro-XL-5G.jpg" alt="ixel 10 pro XL">
+                <h3>Google Pixel 10 pro XL</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Bay Blue | Tensor G3 Chip |
+                    The best of Google AI & Camera</p>
+                <div class="price">$1,200</div>
+                <a href="view.html?name=pixel%20101%20Pro Xl&price=1200 &img=assets/imgi_231_Google-Pixel-9-Pro-XL-5G.jpg&desc=The%20ultimate%20Pixel%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_188_171716-v5-google-pixel-10a-mobile-phone-hres-1.jpg" alt="Pixel 10 A">
+                <h3>Google Pixel 10 A</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Phantom Black | 7.6" Dynamic
+                    AMOLED | Revolutionary Foldable Tech</p>
+                <div class="price">$500</div>
+                <a href="view.html?name=pixel%2010%20Pro A&price=500&img=assets/imgi_188_171716-v5-google-pixel-10a-mobile-phone-hres-1.jpg&desc=The%20ultimate%20Pixel%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_231_Google-Pixel-9-Pro-XL-5G.jpg" alt="Pixel 9 pro Fold">
+                <h3>Google Pixel 9 pro Fold</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Mint Green | 50MP Camera |
+                    Flagship Performance for Everyone</p>
+                <div class="price">$690</div>
+                <a href="view.html?name=pixel%209%20pro Fold&price=690&img=assets/imgi_231_Google-Pixel-9-Pro-XL-5G.jpg&desc=The%20ultimate%20Pixel%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+            <div class="product-card">
+                <img src="assets/imgi_111_71NRTIgZjXL.jpg" alt="Pixel 9 Pro">
+                <h3>Google Pixel 9 Pro</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$1,000</div>
+                <a href="view.html?name=pixel%209%20Pro&price=1000&img=assets/imgi_111_71NRTIgZjXL.jpg&desc=The%20ultimate%20Pixel%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_176_Google-Pixel-9-Pro-XL-5G-b.jpg" alt=" Pixel 9 pro Xl">
+                <h3>Google Pixel 9 pro Xl</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Bay Blue | Tensor G3 Chip |
+                    The best of Google AI & Camera</p>
+                <div class="price">$1,320</div>
+                <a href="view.html?name=pixel%209%20Pro Xl&price=1320&img=assets/imgi_176_Google-Pixel-9-Pro-XL-5G-b.jpg&desc=The%20ultimate%20Pixel%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_123_51Ibtg1KESL.jpg" alt=" Pixel 9 pro">
+                <h3>Google Pixel 9 </h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Phantom Black | 7.6" Dynamic
+                    AMOLED | Revolutionary Foldable Tech</p>
+                <div class="price">$800</div>
+                <a href="view.html?name=pixel%209%20&price=800&img=assets/imgi_123_51Ibtg1KESL.jpg&desc=The%20ultimate%20Pixel%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_205_Google-Pixel-9-5G-c.jpg" alt="Pixel 9 A">
+                <h3>Google Pixel 9 A</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Mint Green | 50MP Camera |
+                    Flagship Performance for Everyone</p>
+                <div class="price">$500</div>
+                <a href="view.html?name=pixel%209%20A&price=500&img=assets/imgi_205_Google-Pixel-9-5G-c.jpg&desc=The%20ultimate%20Pixel%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_239_google-pixel-8-pro-obsidian-1_1_1_1_1_1_1_1.jpg" alt="Pixel 8 pro">
+                <h3>Google Pixel 8 pro</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$1,000</div>
+                <a href="view.html?name=pixel%208%20Pro&price=1000&img=assets/imgi_239_google-pixel-8-pro-obsidian-1_1_1_1_1_1_1_1.jpg&desc=The%20ultimate%20Pixel%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_181_Google-Pixel-8-featured-image-packshot-review-Recovered.jpg"
+                    alt="Pixel 8 pro">
+                <h3>Google Pixel 8 </h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$800</div>
+                <a href="view.html?name=pixel%208%20&price=800&img=assets/imgi_181_Google-Pixel-8-featured-image-packshot-review-Recovered.jpg&desc=The%20ultimate%20Pixel%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_15_default.jpg" alt="Pixel 8 A">
+                <h3>Google Pixel 8 A</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$600</div>
+                <a href="view.html?name=pixel%208%20A&price=600&img=assets/imgi_15_default.jpg&desc=The%20ultimate%20Pixel%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_223_google-pixel-7a-silver-128-gb-smart-phone-500x500.jpg" alt="Pixel 7 A">
+                <h3>Google Pixel 7 A</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$650</div>
+                <a href="view.html?name=pixel%207%20A&price=650&img=assets/imgi_223_google-pixel-7a-silver-128-gb-smart-phone-500x500.jpg&desc=The%20ultimate%20Pixel%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_223_google-pixel-7a-silver-128-gb-smart-phone-500x500.jpg" alt="Pixel 7">
+                <h3>Google Pixel 7</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$800</div>
+                <a href="view.html?name=pixel%207%20&price=800&img=assets/imgi_223_google-pixel-7a-silver-128-gb-smart-phone-500x500.jpg&desc=The%20ultimate%20Pixel%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_162_google-pixel-7-pro-256gb-white.png" alt="Pixel 7 pro">
+                <h3>Google Pixel 7 pro</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$1,299</div>
+                <a href="view.html?name=pixel%207%20pro&price=1299&img=assets/imgi_162_google-pixel-7-pro-256gb-white.png&desc=The%20ultimate%20Pixel%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_209_e0bcf63e-3abf-4ee6-a0c8-228e48ba4bb6.67e08d51865abf3676ebf1296d42b110.webp"
+                    alt="Pixel 6 A">
+                <h3>Google Pixel 6 A</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Gray | 200MP
+                    Pro-Grade Camera | Integrated S-Pen & AI</p>
+                <div class="price">$800</div>
+                <a href="view.html?name=pixel%206%20A&price=800&img=assets/imgi_209_e0bcf63e-3abf-4ee6-a0c8-228e48ba4bb6.67e08d51865abf3676ebf1296d42b110.webp&desc=The%20ultimate%20Pixel%20experience%20with%20Titanium%20strength."
+                    class="btn-view">View Details</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 PhoneHub. <a href="contact.html">Contact Us</a></p>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // Basic animation for hamburger icon
+            const spans = menuToggle.getElementsByTagName('span');
+            spans[0].style.transform = navLinks.classList.contains('active') ? 'rotate(45deg) translate(5px, 6px)' : '';
+            spans[1].style.opacity = navLinks.classList.contains('active') ? '0' : '1';
+            spans[2].style.transform = navLinks.classList.contains('active') ? 'rotate(-45deg) translate(5px, -6px)' : '';
+        });
+    </script>
+
+</body>
+
+</html>

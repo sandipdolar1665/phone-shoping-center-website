@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - PhoneHub</title>
+
+    <style>
+        /* ============ CORE STYLES ============ */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', Arial, Helvetica, sans-serif;
+            background: #121212;
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ============ HEADER & NAVBAR ============ */
+        header {
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(255, 107, 53, 0.3);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Mobile Menu Icon */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: opacity 0.3s;
+        }
+
+        /* RESPONSIVE NAVBAR LOGIC */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+                /* Show hamburger on mobile */
+            }
+
+            nav {
+                display: none;
+                /* Hide menu by default on mobile */
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #f7931e;
+                padding: 20px 0;
+                text-align: center;
+            }
+
+            nav.active {
+                display: block;
+                /* Show when 'active' class is added via JS */
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        /* ============ CART PAGE STYLES (Existing) ============ */
+        .cart-header {
+            padding: 40px 0 30px;
+            text-align: center;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 30px;
+            padding-bottom: 60px;
+        }
+
+        .cart-items-container {
+            background: #1e1e1e;
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid #333;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #333;
+            align-items: center;
+        }
+
+        .cart-item-image {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            background: #121212;
+            border-radius: 12px;
+            padding: 10px;
+        }
+
+        .cart-item-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .cart-item-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .cart-item-price {
+            color: #f7931e;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .qty-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #444;
+            background: #121212;
+            color: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .qty-display {
+            font-size: 18px;
+            font-weight: bold;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .remove-btn {
+            background: transparent;
+            border: 1px solid #ff4444;
+            color: #ff4444;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .order-summary {
+            background: #1e1e1e;
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid #333;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #888;
+        }
+
+        .summary-row.total {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <a href="product.html" class="logo">PhoneHub</a>
+
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <nav id="nav-menu">
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="product.html">Product</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                    <li><a href="About us.html">About Us</a></li>
+                    <li><a href="Profile.html">Profile</a></li>
+                    <li><a href="Cart.html">Cart</a></li>
+                    <li><a href="History.html">History</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="cart-header">
+            <h1>Shopping Cart</h1>
+            <p id="cartCount">0 items in your cart</p>
+        </div>
+
+        <div id="emptyCart" class="empty-cart" style="display: none;">
+            <div class="empty-cart-icon">🛒</div>
+            <h2>Your cart is empty</h2>
+            <p>Looks like you haven't added any products yet.</p>
+            <br>
+            <a href="product.html" class="checkout-btn" style="text-decoration:none; padding: 10px 20px;">Shop Now</a>
+        </div>
+
+        <div id="cartContent" class="cart-layout">
+            <div class="cart-items-container" id="cartItemsContainer"></div>
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+                <div class="summary-row"><span>Subtotal</span><span class="price" id="subtotal">$0.00</span></div>
+                <div class="summary-row"><span>Shipping</span><span>Free</span></div>
+                <div class="summary-row"><span>Tax (5%)</span><span class="price" id="tax">$0.00</span></div>
+                <div class="summary-row total"><span>Total</span><span class="price" id="total">$0.00</span></div>
+                <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 PhoneHub. Your tech, our passion.</p>
+    </footer>
+
+    <script>
+        // --- NAVBAR TOGGLE LOGIC ---
+        const menuToggle = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // --- EXISTING CART LOGIC ---
+        let cart = [];
+
+        function loadCart() {
+            const storedCart = localStorage.getItem("phonehub_cart");
+            cart = storedCart ? JSON.parse(storedCart) : [];
+
+            if (cart.length === 0) {
+                document.getElementById("cartContent").style.display = "none";
+                document.getElementById("emptyCart").style.display = "block";
+                document.getElementById("cartCount").innerText = "0 items in your cart";
+                return;
+            }
+
+            document.getElementById("cartContent").style.display = "grid";
+            document.getElementById("emptyCart").style.display = "none";
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById("cartItemsContainer");
+            container.innerHTML = "";
+            let totalQty = 0;
+
+            cart.forEach((item, index) => {
+                totalQty += item.qty;
+                container.innerHTML += `
+                <div class="cart-item">
+                    <img class="cart-item-image" src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/120?text=Phone'">
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">$${Number(item.price).toFixed(2)}</div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="changeQty(${index}, -1)">−</button>
+                            <div class="qty-display">${item.qty}</div>
+                            <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+                        </div>
+                        <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+                    </div>
+                </div>`;
+            });
+
+            document.getElementById("cartCount").innerText = totalQty + (totalQty === 1 ? " item" : " items") + " in your cart";
+            updateSummary();
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty < 1) cart[index].qty = 1;
+            saveBackToStorage();
+            renderCart();
+        }
+
+        function removeItem(index) {
+            if (confirm("Remove this item?")) {
+                cart.splice(index, 1);
+                saveBackToStorage();
+                loadCart();
+            }
+        }
+
+        function saveBackToStorage() {
+            localStorage.setItem("phonehub_cart", JSON.stringify(cart));
+        }
+
+        function updateSummary() {
+            let subtotal = cart.reduce((sum, item) => sum + (Number(item.price) * item.qty), 0);
+            let tax = subtotal * 0.05;
+            let total = subtotal + tax;
+            document.getElementById("subtotal").innerText = "$" + subtotal.toFixed(2);
+            document.getElementById("tax").innerText = "$" + tax.toFixed(2);
+            document.getElementById("total").innerText = "$" + total.toFixed(2);
+        }
+
+        function proceedToCheckout() {
+            if (cart.length === 0) return alert("Your cart is empty");
+            window.location.href = "checkout.html";
+        }
+
+        window.addEventListener('DOMContentLoaded', loadCart);
+    </script>
+</body>
+
+</html>

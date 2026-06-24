@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhoneHub | Premium Smartphone Store</title>
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --secondary: #f7931e;
+            --bg: #0a0a0a;
+            --card-bg: #161616;
+            --text-muted: #a0a0a0;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: #fff;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- RESPONSIVE NAVIGATION --- */
+        nav {
+            background: var(--primary);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        nav h1 {
+            margin: 0;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -1px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        /* Hamburger Toggle (Mobile Only) */
+        .menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-btn span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* --- CONTAINER & HERO --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at top, #1e1e1e 0%, #000 100%);
+            border-radius: 40px;
+            margin-bottom: 60px;
+            border: 1px solid #333;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 900;
+            letter-spacing: -2px;
+            background: linear-gradient(to right, #ffffff, #888888);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            display: inline-block;
+        }
+
+        /* --- PRODUCT GRID --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 35px;
+            border: 1px solid #222;
+            text-align: center;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .price {
+            font-size: 26px;
+            font-weight: 800;
+            color: #fff;
+            margin: 10px 0 20px;
+        }
+
+        .btn-view {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: #fff;
+            padding: 15px 0;
+            text-decoration: none;
+            border-radius: 18px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .btn-view:hover {
+            filter: brightness(1.1);
+            transform: scale(1.02);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #0d0d0d;
+            color: #777;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+            border-top: 1px solid #222;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* --- MOBILE RESPONSIVE LOGIC --- */
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 60px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 60px);
+                background: var(--bg);
+                flex-direction: column;
+                justify-content: center;
+                gap: 30px;
+                transition: 0.4s ease-in-out;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                margin: 0;
+                font-size: 1.5rem;
+            }
+
+            header {
+                padding: 50px 15px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h1 onclick="location.href='home.html'">PhoneHub</h1>
+
+        <div class="menu-btn" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="home.html">Home</a>
+            <a href="product.html">Store</a>
+            <a href="cart.html">Cart</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+    <div class="container">
+        <header>
+            <h1>Galaxy Innovation</h1>
+            <p style="color: var(--text-muted); font-size: 1.2rem;">The next generation of mobile tech.</p>
+        </header>
+
+        <div class="product-grid">
+
+            <div class="product-card">
+                <img src="assets/imgi_127_71HXOEh+U1L.jpg" alt="Galaxy S26 Ultra">
+                <h3>Galaxy S26 Ultra</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Titanium Black | 200MP AI
+                    Camera | Snapdragon 8 Elite</p>
+                <div class="price">$1,299</div>
+                <a href="view.html?name=Galaxy%20S26%20Ultra&price=1299&img=assets/imgi_127_71HXOEh+U1L.jpg"
+                    class="btn-view">View Details</a>
+            </div>
+            <div class="product-card">
+                <img src="assets/imgi_231_6054400-s26ultra-pen-image-text.jpg" alt="Galaxy S26+">
+                <h3>Galaxy S26+</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Cobalt Violet | 6.7" AMOLED |
+                    Pro-Grade Camera</p>
+                <div class="price">$999</div>
+                <a href="view.html?name=Galaxy%20S26%20Plus&price=999&img=assets/imgi_231_6054400-s26ultra-pen-image-text.jpg"
+                    class="btn-view">View Details</a>
+            </div>
+            <div class="product-card">
+                <img src="assets/imgi_167_latest.webp" alt="Galaxy S26">
+                <h3>Galaxy S26</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Mineral Gray | Compact Design
+                    | AI-Enhanced Lens</p>
+                <div class="price">$799</div>
+                <a href="view.html?name=Galaxy%20S26&price=799&img=assets/imgi_167_latest.webp" class="btn-view">View
+                    Details</a>
+            </div>
+            <div class="product-card">
+                <img src="assets/imgi_156_s25_fe_white_1_.jpg" alt="Galaxy S25 FE">
+                <h3>Galaxy S25 FE</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Mint Green | Flagship Core |
+                    All-day Battery</p>
+                <div class="price">$599</div>
+                <a href="view.html?name=Galaxy%20S25%20FE&price=599&img=assets/imgi_156_s25_fe_white_1_.jpg"
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_205_Screenshot_2026-01-03_at_5.38.21_PM.png" alt="Galaxy Z Fold 7">
+                <h3>Galaxy Z Fold 7</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Phantom Blue | 7.6" Foldable |
+                    Multi-tasking Pro</p>
+                <div class="price">$1,899</div>
+                <a href="view.html?name=Galaxy%20Z%20Fold%207&price=1899&img=assets/imgi_205_Screenshot_2026-01-03_at_5.38.21_PM.png"
+                    class="btn-view">View Details</a>
+            </div>
+            <div class="product-card">
+                <img src="assets/imgi_167_61wWTEOGOBL.jpg" alt="Galaxy Z Flip 7">
+                <h3>Galaxy Z Flip 7</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Lavender | Compact Flip | Flex
+                    Mode AI</p>
+                <div class="price">$1,099</div>
+                <a href="view.html?name=Galaxy%20Z%20Flip%207&price=1099&img=assets/imgi_167_61wWTEOGOBL.jpg"
+                    class="btn-view">View Details</a>
+            </div>
+            <div class="product-card">
+                <img src="assets/imgi_167_002_galaxy_zfold5_icyblue_openback115.jpg" alt="Galaxy Z Fold Slim">
+                <h3>Galaxy Z Fold Slim</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Midnight Silver | Ultra-Thin |
+                    Premium Hinge</p>
+                <div class="price">$1,999</div>
+                <a href="view.html?name=Galaxy%20Z%20Fold%20Slim&price=1999&img=assets/imgi_167_002_galaxy_zfold5_icyblue_openback115.jpg"
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_184_samsung-galaxy-m54-5.webp" alt="Galaxy A57 5G">
+                <h3>Galaxy A57 5G</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Graphite | 50MP OIS | IP67
+                    Water Resistance</p>
+                <div class="price">$449</div>
+                <a href="view.html?name=Galaxy%20A57&price=449&img=assets/imgi_184_samsung-galaxy-m54-5.webp"
+                    class="btn-view">View Details</a>
+            </div>
+            <div class="product-card">
+                <img src="assets/imgi_94_images.jpg" alt="Galaxy A37 5G">
+                <h3>Galaxy A37 5G</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Silver | 90Hz Display |
+                    Reliable 5G</p>
+                <div class="price">$329</div>
+                <a href="view.html?name=Galaxy%20A37&price=329&img=assets/imgi_94_images.jpg" class="btn-view">View
+                    Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_167_61wWTEOGOBL.jpg" alt="Galaxy Z Flip 7">
+                <h3>Galaxy Z Flip 7</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Lavender | Compact Flip Design
+                    | Enhanced Flex Mode</p>
+                <div class="price">$1,099</div>
+                <a href="view.html?name=Galaxy%20Z%20Flip%207&price=1099&img=assets/imgi_167_61wWTEOGOBL.jpg"
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_184_samsung-galaxy-m54-5.webp" alt="Galaxy A57 5G">
+                <h3>Galaxy A57 5G</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Awesome Awesome Graphite |
+                    50MP OIS Camera | IP67 Water Resistance</p>
+                <div class="price">$449</div>
+                <a href="view.html?name=Galaxy%20A57%205G&price=449&img=assets/imgi_184_samsung-galaxy-m54-5.webp"
+                    class="btn-view">View Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/samsung a 56.jpg" alt="Galaxy M56 5G">
+                <h3>Galaxy M56 5G</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Celestial Blue | 6000mAh
+                    Battery | Super Fast Charging</p>
+                <div class="price">$349</div>
+                <a href="view.html?name=Galaxy%20M56%205G&price=349&img=assets/samsung a 56.jpg" class="btn-view">View
+                    Details</a>
+            </div>
+
+            <div class="product-card">
+                <img src="assets/imgi_156_1766470627Galaxy-A17-5G-specs-800x800_one_to_one.jpg" alt="Galaxy A17 5G">
+                <h3>Galaxy A17 5G</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Stellar Silver | 50MP Dual
+                    Camera | Large 6.7" Display</p>
+                <div class="price">$199</div>
+                <a href="view.html?name=Galaxy%20A17%205G&price=199&img=assets/imgi_156_1766470627Galaxy-A17-5G-specs-800x800_one_to_one.jpg"
+                    class="btn-view">View Details</a>
+            </div>
+
+
+
+            <div class="product-card">
+                <img src="assets/imgi_156_Samsung-Galaxy-Z-Fold-8.jpg" alt="Galaxy Z Fold 8 (Concept)">
+                <h3>Galaxy Z Fold 8</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Stealth Black | Next-Gen AI |
+                    Slim</p>
+                <div class="price">$2,099</div>
+                <a href="view.html?name=Galaxy%20Z%20Fold%208&price=2099&img=assets/imgi_156_Samsung-Galaxy-Z-Fold-8.jpg"
+                    class="btn-view">View Details</a>
+            </div>
+
+        </div>
+
+        <footer>
+            <p>© 2026 PhoneHub. <a href="contact.html">Contact Us</a></p>
+        </footer>
+
+        <script>
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                // Basic animation for hamburger icon
+                const spans = menuToggle.getElementsByTagName('span');
+                spans[0].style.transform = navLinks.classList.contains('active') ? 'rotate(45deg) translate(5px, 6px)' : '';
+                spans[1].style.opacity = navLinks.classList.contains('active') ? '0' : '1';
+                spans[2].style.transform = navLinks.classList.contains('active') ? 'rotate(-45deg) translate(5px, -6px)' : '';
+            });
+        </script>
+
+</body>
+
+</html>
